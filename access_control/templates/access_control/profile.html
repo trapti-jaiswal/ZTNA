@@ -1,0 +1,14 @@
+{% extends 'access_control/base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4 w-50 mx-auto">
+    <h2 class="text-center text-primary mb-4">My Profile</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success w-100">Update Profile</button>
+    </form>
+    <p class="text-center mt-3"><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+</div>
+{% endblock %}

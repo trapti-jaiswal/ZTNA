@@ -1,0 +1,121 @@
+{% extends 'access_control/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4">
+
+    <h2 class="mb-3 text-primary">Welcome, {{ user.username }}!</h2>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Department:</strong> {{ user.department }}</p>
+    <p class="text-success fw-bold">✅ You are logged in.</p>
+
+    {% if template_role == 'admin' %}
+        <h4 class="mt-4">Admin Panel - All Users</h4>
+
+        <form method="get" class="d-flex mb-3 gap-2">
+            <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search users..." class="form-control">
+            <select name="department" class="form-select">
+                <option value="">All Departments</option>
+                {% for dept in all_departments %}
+                    <option value="{{ dept }}" {% if request.GET.department == dept %}selected{% endif %}>{{ dept }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <table class="table table-bordered table-hover mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in all_users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.department }}</td>
+                    <td>{{ u.role|title }}</td>
+                    <td>
+                        {% if u.is_approved %}
+                            <span class="badge bg-success">Approved</span>
+                        {% else %}
+                            <span class="badge bg-danger">Not Approved</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not u.is_approved %}
+                            <a href="{% url 'access_control:approve_user' u.id %}" class="btn btn-sm btn-success">Approve</a>
+                            <a href="{% url 'access_control:reject_user' u.id %}" class="btn btn-sm btn-danger">Reject</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No users found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% elif template_role == 'manager' %}
+        <h4>Manager Panel - Department Users</h4>
+        <table class="table table-bordered table-hover mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in all_users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                        {% if u.is_approved %}
+                            <span class="badge bg-success">Approved</span>
+                        {% else %}
+                            <span class="badge bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center">No users found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <h4>User Dashboard</h4>
+        <table class="table table-bordered mt-3">
+            <tr>
+                <th>Username</th>
+                <td>{{ user.username }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ user.email }}</td>
+            </tr>
+            <tr>
+                <th>Department</th>
+                <td>{{ user.department }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>
+                    {% if user.is_approved %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

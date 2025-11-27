@@ -1,0 +1,103 @@
+{% extends 'access_control/base.html' %}
+{% block title %}Home - ZTNA Project{% endblock %}
+
+{% block content %}
+<div class="text-center p-5">
+    <h1 class="text-primary fw-bold">Welcome to the ZTNA Project</h1>
+    <p class="lead mt-3">Secure your network with <strong>Zero Trust Architecture</strong>.</p>
+
+    <div class="mt-4">
+        <a href="{% url 'access_control:login' %}" class="btn btn-success btn-lg me-2">Login</a>
+        <a href="{% url 'access_control:register' %}" class="btn btn-primary btn-lg">Register</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="text-center text-secondary mb-4">Project Features</h2>
+
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">🔑 Secure Login & Register</h4>
+                <p>Users can create accounts and securely log in using Django authentication.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">📊 Role-Based Access</h4>
+                <p>Admins, Managers, and Users each have dedicated dashboards and permissions.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">✅ User Approval</h4>
+                <p>Admins can approve or reject users before granting system access.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row text-center mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">👤 Profile Management</h4>
+                <p>Users can update their profile details like email, department, and password.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">🔍 Search & Filter</h4>
+                <p>Admins can quickly find users by name, department, or status.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">📄 Pagination</h4>
+                <p>User lists are paginated for smooth browsing when many users exist.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row text-center mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">🔒 Strong Passwords</h4>
+                <p>Enforces secure passwords with uppercase, lowercase, digits, and symbols.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">🚫 Login Attempt Limit</h4>
+                <p>Prevents brute force attacks by locking out accounts after 5 failed logins.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">👥 Guest Dashboard Access</h4>
+                <p>Guests (not logged in) can see a limited version of the dashboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row text-center mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h4 class="text-primary">📧 Email Notifications</h4>
+                <p>(Coming Soon) Automatic emails for registration, approval, and security alerts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light p-5 mt-5 shadow-sm rounded">
+    <h2 class="text-center text-secondary mb-3">About This Project</h2>
+    <p class="text-center">
+        This project demonstrates <strong>Zero Trust Network Architecture (ZTNA)</strong> in action.
+        It enforces strong security with identity verification, role-based access control, admin approval workflows,
+        password policies, brute force prevention, and continuous monitoring of all users and devices.
+    </p>
+</div>
+
+<footer class="bg-primary text-white text-center py-3 mt-5">
+    <p class="mb-0">&copy; {{ now|date:"Y" }} ZTNA Project. Built with Django & Bootstrap.</p>
+</footer>
+{% endblock %}
